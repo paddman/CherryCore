@@ -100,6 +100,7 @@ These figures exclude row/TOAST overhead, indexes, text, WAL, replicas, and back
 
 - [Architecture v0.1](docs/architecture-v0.1.md)
 - [Roadmap](docs/roadmap.md)
+- [3-Node Cluster Design](docs/cluster-3-node.md)
 
 ## Non-goals of v0.1
 
