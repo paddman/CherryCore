@@ -4,12 +4,12 @@
 
 CherryCore is the shared intelligence and memory foundation for the Cherry agent ecosystem. It is designed to let many specialized agents work through a common, governed memory layer while preserving identity, provenance, permissions, and auditability.
 
-> **Project status:** Architecture baseline (v0.1). This repository currently contains design documentation. Runtime services and production capacity have not yet been implemented or benchmarked.
+> **Project status:** Architecture baseline (v0.2 Hybrid). This repository currently contains design documentation and deployment blueprints; runtime services and production capacity have not yet been implemented or benchmarked. Runtime services and production capacity have not yet been implemented or benchmarked.
 
 ## Goals
 
 - Maintain a consistent Cherry identity and versioned decision principles.
-- Provide shared long-term memory for up to 1,000 agents in the first scale target.
+- Provide shared long-term memory for 10,000+ logical agents, with pooled runtime execution.
 - Avoid duplicating the same knowledge and embeddings for every agent.
 - Make every memory traceable to its source, scope, confidence, and validity.
 - Route agent tasks and model inference through controlled gateways.
@@ -66,7 +66,7 @@ Retrieval uses scope-aware hybrid search (SQL/full-text + vector search), follow
 
 ## Capacity assumptions
 
-The first planning target is 1,000 agents. This does **not** mean 1,000 model processes must run simultaneously. Agents should be scheduled through worker pools and model gateways.
+The first large-scale planning target is 10,000+ logical agent identities. This does **not** mean 1,000 model processes must run simultaneously. Agents should be scheduled through worker pools and model gateways.
 
 For 1,536-dimensional vectors, raw vector storage is approximately:
 
@@ -102,6 +102,7 @@ These figures exclude row/TOAST overhead, indexes, text, WAL, replicas, and back
 - [Roadmap](docs/roadmap.md)
 - [Three-Node Cognitive Cluster v0.1](docs/three-node-cognitive-cluster-v0.1.md)
 - [3-Node Cluster Design](docs/cluster-3-node.md)
+- [Hybrid Deployment Blueprint: A30 + DeepSeek API](docs/deployment-blueprint-hybrid.md)
 
 ## Non-goals of v0.1
 
