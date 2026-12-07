@@ -1,0 +1,74 @@
+# Cherry Core Hybrid Model Routing Policy
+# Template only. Cherry Model Gateway must validate aliases and provider configuration.
+# Never put API keys or other credentials in this file.
+
+mode: hybrid
+
+providers:
+  deepseek:
+    type: openai-compatible
+    base_url_env: DEEPSEEK_API_BASE
+    api_key_env: DEEPSEEK_API_KEY
+    enabled: true
+    allowed_data_classes:
+      - public
+      - internal-approved
+    # Set actual model IDs in protected deployment configuration.
+    model_id_env: DEEPSEEK_REASONING_MODEL
+    timeout_seconds: 90
+    max_retries: 2
+    retry_backoff_ms: 500
+    circuit_breaker:
+      failure_threshold: 5
+      open_seconds: 60
+
+  local_a30:
+    type: openai-compatible
+    base_url_env: LOCAL_OPENAI_BASE_URL
+    api_key_env: LOCAL_OPENAI_API_KEY
+    enabled: true
+    model_id_env: LOCAL_FAST_MODEL
+    timeout_seconds: 45
+    max_retries: 1
+    circuit_breaker:
+      failure_threshold: 3
+      open_seconds: 30
+
+routes:
+  cherry-reasoning:
+    preferred_provider: deepseek
+    fallback_provider: local_a30
+    require_cloud_data_approval: true
+    max_concurrency: 8
+
+  cherry-local-fast:
+    preferred_provider: local_a30
+    fallback_provider: deepseek
+    # Cloud fallback is disabled unless data classification allows it.
+    require_cloud_data_approval: true
+    max_concurrency: 2
+
+  cherry-embedding:
+    preferred_provider: local_a30
+    fallback_provider: null
+    require_cloud_data_approval: false
+    max_concurrency: 2
+    model_id_env: LOCAL_EMBEDDING_MODEL
+
+  cherry-reranking:
+    preferred_provider: local_a30
+    fallback_provider: null
+    require_cloud_data_approval: false
+    max_concurrency: 1
+    optional: true
+
+global_limits:
+  per_agent_requests_per_minute: 30
+  max_queued_requests: 1000
+  queue_full_behavior: reject-with-retry-after
+  redact_secrets_before_provider_call: true
+  log_provider: true
+  log_model_id: true
+  log_latency: true
+  log_token_usage_when_available: true
+  never_log_api_keys: true
