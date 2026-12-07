@@ -185,3 +185,18 @@ Do not introduce more database technologies before a measured bottleneck exists.
 4. Evaluate sharding or a complementary vector system only after benchmark evidence.
 
 PostgreSQL partitioning alone does not distribute data across multiple machines.
+
+
+## Current deployment mode (v0.2)
+
+The current hardware baseline is one NVIDIA A30 24 GB accelerator plus DeepSeek API access. The earlier six-GPU RTX 6000 Ada proposal is not the active deployment assumption.
+
+- OpenClaw: communication and session gateway.
+- Hermes Agent: specialist execution, skills, and worker pool.
+- Codex: restricted engineering workflow, not a general-purpose 10,000-agent runtime.
+- Cherry Core: owns root identity, canonical memory, policy, and Model Gateway.
+- DeepSeek API: preferred cloud reasoning for eligible complex tasks.
+- A30: local embedding, lightweight inference, classification, and local fallback.
+- PostgreSQL + pgvector: canonical memory store; graph relations and provenance remain under Cherry Core control.
+
+See [Hybrid Deployment Blueprint](deployment-blueprint-hybrid.md) for deployment, secrets, routing, and acceptance tests. Logical agent count is distinct from simultaneous inference concurrency.
