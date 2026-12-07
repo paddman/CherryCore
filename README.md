@@ -103,6 +103,8 @@ These figures exclude row/TOAST overhead, indexes, text, WAL, replicas, and back
 - [Three-Node Cognitive Cluster v0.1](docs/three-node-cognitive-cluster-v0.1.md)
 - [3-Node Cluster Design](docs/cluster-3-node.md)
 - [Hybrid Deployment Blueprint: A30 + DeepSeek API](docs/deployment-blueprint-hybrid.md)
+- [Hybrid Model Routing Policy](config/model-routing.hybrid.yaml)
+- [Environment Template](.env.example)
 
 ## Non-goals of v0.1
 
