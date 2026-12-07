@@ -100,7 +100,6 @@ These figures exclude row/TOAST overhead, indexes, text, WAL, replicas, and back
 
 - [Architecture v0.1](docs/architecture-v0.1.md)
 - [Roadmap](docs/roadmap.md)
-- [Original architecture PDF](docs/Cherry_Core_Architecture_v0.1.pdf)
 
 ## Non-goals of v0.1
 
